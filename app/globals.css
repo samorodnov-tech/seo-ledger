@@ -79,3 +79,15 @@ details[open] summary { margin-bottom:12px }
   .grid { grid-template-columns:100% }
   button,.button { padding-inline:10px }
 }
+
+.audit .stats div { border-top: 4px solid var(--ink); }
+.audit .stats div:nth-child(2) { border-color:#b84d48; }
+.audit .stats div:last-child { border-color:#cb903c; }
+.audit .row summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.audit .row summary > span:first-child::before { content:"＋ "; color:var(--accent); }
+.audit .row[open] summary > span:first-child::before { content:"− "; }
+.audit .row p { padding:10px; background:#f2f4f9; }
+.audit .transition { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.audit .code { background:#f8faff; color:#263d6e; }
+.audit button[aria-pressed=true] { background:var(--ink); color:white; }
+.audit .row { padding:12px 0; }

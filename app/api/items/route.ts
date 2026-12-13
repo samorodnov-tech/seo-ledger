@@ -21,7 +21,7 @@ async function handle(request: NextRequest) {
   try {
     if (!read) {
       const body = await request.text();
-      if (body.length > 180000) return json({ error: "size" }, 413);
+      if (body.length > 700000) return json({ error: "size" }, 413);
       const changed = await save(owner, JSON.parse(body));
       if (!changed) return json({ error: "conflict" }, 409);
     }
