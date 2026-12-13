@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Audit {
+  id        String   @id @default(uuid())
+  owner     String
+  url       String
+  title     String
+  results   Json
+  createdAt DateTime @default(now())
+
+  @@index([owner, url, createdAt])
+}
