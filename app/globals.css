@@ -91,3 +91,6 @@ details[open] summary { margin-bottom:12px }
 .audit .code { background:#f8faff; color:#263d6e; }
 .audit button[aria-pressed=true] { background:var(--ink); color:white; }
 .audit .row { padding:12px 0; }
+.verdict { border-radius:12px; display:grid; gap:9px; padding:18px; justify-items:start; }
+.verdict h3 { font-size:21px; line-height:1.2; letter-spacing:-.035em; }
+.verdict p { color:inherit; }

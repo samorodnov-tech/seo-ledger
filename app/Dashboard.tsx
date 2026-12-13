@@ -25,11 +25,20 @@ export default function Dashboard({ en }: { en: boolean }) {
     const old = previous?.results.find(row => row.check === item.check);
     return { item, old, changed: old && (old.status !== item.status || old.reason !== item.reason) };
   }) ?? [];
-  const visible = findings.filter(({ item, changed }) =>
-    filter === "all" || (filter === "changes" ? changed : item.status !== "pass"));
+  const critical = findings.filter(({ item }) => item.status === "issue");
+  const reviews = findings.filter(({ item }) => item.status === "review");
+  const regressed = findings.filter(({ item, old }) => old?.status === "pass" && item.status !== "pass");
+  const priority = [...critical, ...reviews];
+  const verdict = critical.length
+    ? (en ? "Fix before launch" : "Исправить до запуска")
+    : reviews.length ? (en ? "Manual review needed" : "Требуется проверка вручную")
+    : (en ? "All seven HTML checks passed" : "Пройдены все семь проверок HTML");
+
+  const visible = filter === "issues" ? priority : findings.filter(({ changed }) =>
+    filter === "all" || changed);
 
   function download() {
-    const lines = [current.url, date(current), previous ? date(previous) : "", ""];
+    const lines = [current.url, verdict, date(current), previous ? date(previous) : "", ""];
     for (const { item, old } of visible) {
       const history = old ? t.status[old.status] + " → " : "";
       lines.push(t.checks[item.check], history + t.status[item.status], findingAdvice(lang, item), "");
@@ -90,6 +99,14 @@ export default function Dashboard({ en }: { en: boolean }) {
               {items.map(item => <option key={item.id} value={item.id}>{date(item)} · {item.url}</option>)}
             </select>
           </label>
+          <section className={"verdict " + (critical.length ? "issue" : reviews.length ? "review" : "pass")} aria-live="polite">
+            <h3>{verdict}</h3>
+            {regressed.length > 0 && <p>{en ? "New findings" : "Новые замечания"} · {regressed.map(({ item }) => t.checks[item.check]).join(", ")}</p>}
+            {priority.length > 0 && <p>{findingAdvice(lang, priority[0].item)}</p>}
+            {priority.length > 0 && <button className="quiet" onClick={() => setFilter("issues")}>
+              {en ? "Open task list" : "Открыть список задач"} · {priority.length}
+            </button>}
+          </section>
           <h3>{current.title || current.url}</h3>
           <div className="line">
             <div className="line">
